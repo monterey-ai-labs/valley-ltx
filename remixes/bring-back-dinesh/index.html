@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%274%27 fill=%27%23e9ea50%27/%3E%3Cpath d=%27M8 5L19 12 8 19Z%27/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090908">
+  <title>Silicon Valley · Bring Back Dinesh</title>
+  <meta name="description" content="Dinesh quits. 8,012 customers demand his return. He wants to know who held out. An unofficial three-minute parody with synthetic performances.">
+  <style>
+    * { box-sizing: border-box }
+    html { color-scheme: dark; background: #090908 }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif }
+    main { position: relative; height: 100vh; height: 100dvh; overflow: hidden }
+    video { width: 100%; height: 100%; background: black; display: block }
+    #cover {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #090908;
+      isolation: isolate;
+    }
+    #cover[hidden] { display: none }
+    #cover::before, #cover::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+    }
+    #cover::before {
+      left: 25%;
+      background: url(cover.jpg) center 38% / cover no-repeat;
+      transform: scaleX(-1);
+    }
+    #cover::after {
+      background:
+        linear-gradient(90deg, #090908 25%, rgba(9,9,8,.78) 35%, transparent 61%),
+        linear-gradient(0deg, rgba(0,0,0,.6), transparent 40%);
+    }
+    .copy {
+      margin-left: max(7vw, env(safe-area-inset-left));
+      width: min(36vw, 64vh);
+      --unit: min(1vw, 1.78vh);
+    }
+    .series {
+      display: block;
+      margin: 0 0 calc(2.5 * var(--unit));
+      font: bold max(10px, calc(1.35 * var(--unit))) / 1.1 Arial, sans-serif;
+      letter-spacing: .24em;
+      color: #efeee4;
+    }
+    h1 { margin: 0 }
+    h1 img { display: block; width: 100% }
+    button {
+      margin-top: calc(3 * var(--unit));
+      padding: max(10px, 1.1em) max(16px, 1.55em);
+      font: 700 max(13px, calc(1.45 * var(--unit))) / 1 Arial, sans-serif;
+      background: #faf8ef; color: #10100e; border: 0; border-radius: .4em;
+      display: inline-flex; gap: .75em; align-items: center; cursor: pointer;
+    }
+    button::after { position: absolute; content: ""; inset: 0 }
+    button:focus-visible { outline: 3px solid #e9ea50; outline-offset: 5px }
+    button:active { background: #e9ea50 }
+    button { white-space: nowrap }
+    .duration { font-weight: 400; color: #55544f; border-left: 1px solid #bbb; padding-left: .75em }
+    .note { margin: 1.5em 0 0; font-size: max(10px, calc(1.12 * var(--unit))); color: #c7c6bc }
+    @media (max-aspect-ratio: 1/1) {
+      #cover { align-items: flex-end }
+      #cover::before { left: 0; bottom: 33%; background-position: 50% 22% }
+      #cover::after { background: linear-gradient(0deg, #090908 33%, transparent 70%) }
+      .copy {
+        --unit: min(1.6vw, 1vh);
+        width: min(66vw, 47vh);
+        margin: 0 0 max(6vh, env(safe-area-inset-bottom)) 8vw;
+      }
+      .series { font-size: max(12px, 1.65vh) }
+      button { font-size: max(15px, 1.9vh) }
+      .note { font-size: max(11px, 1.5vh) }
+    }
+    @media (min-aspect-ratio: 1/1) and (max-width: 520px) {
+      .duration { display: none }
+      button { padding: 1em }
+    }
+    @media (max-height: 315px) and (orientation: landscape) {
+      button { font-size: 11px; padding: .95em 1.1em; gap: .6em; white-space: nowrap }
+      .duration { display: none }
+      .note { margin-top: .85em; font-size: 9px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <video controls playsinline preload="metadata" poster="cover.jpg" src="episode.mp4"
+           aria-label="Bring Back Dinesh, an unofficial Silicon Valley parody">
+      <track kind="captions" label="English" src="english.vtt" srclang="en">
+      <a href="episode.mp4">Watch the episode</a>
+    </video>
+    <div id="cover" hidden>
+      <div class="copy">
+        <span class="series">SILICON VALLEY</span>
+        <h1><img src="title.png" alt="Bring Back Dinesh"></h1>
+        <button type="button">
+          <svg width="1em" height="1em" viewBox="0 0 20 20" aria-hidden="true">
+            <path fill="currentColor" d="M3 1.5Q3 0 4.5.9l14 8.2q1.5.9 0 1.8l-14 8.2Q3 20 3 18.5Z"/>
+          </svg>
+          <span id="label">Play episode</span>
+          <span class="duration">3:00</span>
+        </button>
+        <p class="note">Unofficial parody · Synthetic performances</p>
+      </div>
+    </div>
+  </main>
+  <script>
+    const video = document.querySelector('video')
+    const cover = document.querySelector('#cover')
+    const play = document.querySelector('button')
+
+    function showCover() {
+      video.inert = true
+      cover.hidden = false
+    }
+
+    function showPlayer() {
+      cover.hidden = true
+      video.inert = false
+      video.focus({ preventScroll: true })
+    }
+
+    showCover()
+    play.addEventListener('click', () => {
+      showPlayer()
+      video.play().catch(() => {
+        // Leave the native controls available if the browser pauses loading.
+        video.controls = true
+      })
+    })
+    video.addEventListener('play', () => {
+      if (!cover.hidden) showPlayer()
+    })
+    video.addEventListener('ended', () => {
+      document.querySelector('#label').textContent = 'Replay'
+      showCover()
+      play.focus({ preventScroll: true })
+    })
+  </script>
+</body>
+</html>
